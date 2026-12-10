@@ -1,0 +1,10 @@
+<p>Zakres: 1 - {{ max() }}</p>
+<button type="button" (click)="losuj()">Losuj</button>
+@if (liczba(); as wynik) {
+  <p>Wylosowana liczba: {{ wynik }}</p>
+  @if (wynik <= 0.5 * max()) {
+    <p class="zielony">Liczba mniejsza lub równa 0.5 * max</p>
+  } @else {
+    <p class="czerwony">Liczba większa od 0.5 * max</p>
+  }
+}

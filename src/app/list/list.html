@@ -1,0 +1,12 @@
+<form (ngSubmit)="dodaj()">
+  <input type="text" name="tekst" [(ngModel)]="tekst" />
+  <button type="submit">Dodaj</button>
+</form>
+<ul>
+  @for (element of elementy(); track $index) {
+    <li>
+      {{ element }}
+      <a href="#" (click)="usun($index); $event.preventDefault()">usuń</a>
+    </li>
+  }
+</ul>
