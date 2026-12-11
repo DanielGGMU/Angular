@@ -1,0 +1,9 @@
+@if (lokalizacja(); as miejsce) {
+  <h2>{{ miejsce.city }}, {{ miejsce.country }}</h2>
+  @for (pomiar of dane(); track $index) {
+    <p>Data: {{ pomiar.date }}</p>
+    <p>Temperatura: {{ pomiar.celsius }} °C</p>
+  }
+} @else {
+  <p>Brak danych dla lokalizacji: {{ id() }}</p>
+}
