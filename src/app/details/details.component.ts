@@ -20,7 +20,7 @@ export class DetailsComponent implements OnInit {
   protected readonly id = signal<string | null>(null);
   protected readonly lokalizacja = signal<Lokalizacja | undefined>(undefined);
   protected readonly dane = signal<DaneMeteo[]>([]);
-  protected readonly wariant: number = 0;
+  protected readonly wariant: number = 1;
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
