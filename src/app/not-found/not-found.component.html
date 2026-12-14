@@ -1,1 +1,8 @@
-<p>Nie można otworzyć adresu URL: {{ url }}</p>
+<mat-card [appearance]="wariant === 1 ? 'outlined' : 'filled'">
+  <mat-card-content>
+    <p>Nie można otworzyć adresu URL: {{ url }}</p>
+  </mat-card-content>
+  <mat-card-actions>
+    <a [matButton]="wariant === 1 ? 'outlined' : 'filled'" routerLink="/">Wróć do listy</a>
+  </mat-card-actions>
+</mat-card>

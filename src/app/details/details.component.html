@@ -1,9 +1,24 @@
-@if (lokalizacja(); as miejsce) {
-  <h2>{{ miejsce.city }}, {{ miejsce.country }}</h2>
-  @for (pomiar of dane(); track $index) {
-    <p>Data: {{ pomiar.date }}</p>
-    <p>Temperatura: {{ pomiar.celsius }} °C</p>
+<mat-card [appearance]="wariant === 1 ? 'outlined' : 'filled'">
+  @if (lokalizacja(); as miejsce) {
+    <mat-card-header>
+      <mat-card-title>{{ miejsce.city }}, {{ miejsce.country }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        @for (pomiar of dane(); track $index) {
+          <mat-list-item>
+            <span matListItemTitle>Data: {{ pomiar.date }}</span>
+            <span matListItemLine>Temperatura: {{ pomiar.celsius }} °C</span>
+          </mat-list-item>
+        }
+      </mat-list>
+    </mat-card-content>
+  } @else {
+    <mat-card-content>
+      <p>Brak danych dla lokalizacji: {{ id() }}</p>
+    </mat-card-content>
   }
-} @else {
-  <p>Brak danych dla lokalizacji: {{ id() }}</p>
-}
+  <mat-card-actions>
+    <a [matButton]="wariant === 1 ? 'outlined' : 'filled'" routerLink="/">Wróć do listy</a>
+  </mat-card-actions>
+</mat-card>

@@ -1,10 +1,14 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Lokalizacja, LocationsService } from '../locations/locations.service';
 import { DaneMeteo, DetailsService } from './details.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatListModule } from '@angular/material/list';
+
 
 @Component({
-  imports: [],
+  imports: [RouterLink, MatCardModule, MatListModule, MatButtonModule],
   selector: 'app-details',
   styleUrl: './details.component.css',
   templateUrl: './details.component.html',
@@ -16,6 +20,7 @@ export class DetailsComponent implements OnInit {
   protected readonly id = signal<string | null>(null);
   protected readonly lokalizacja = signal<Lokalizacja | undefined>(undefined);
   protected readonly dane = signal<DaneMeteo[]>([]);
+  protected readonly wariant: number = 0;
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {

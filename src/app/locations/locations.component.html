@@ -1,8 +1,14 @@
-<h2>Lista lokalizacji</h2>
-<ul>
-  @for (lokalizacja of lokalizacje(); track lokalizacja.id) {
-    <li>
-      <a [routerLink]="['/details', lokalizacja.id]">{{ lokalizacja.city }}, {{ lokalizacja.country }}</a>
-    </li>
-  }
-</ul>
+<mat-card [appearance]="wariant === 1 ? 'outlined' : 'filled'">
+  <mat-card-header>
+    <mat-card-title>Lista lokalizacji</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-nav-list>
+      @for (lokalizacja of lokalizacje(); track lokalizacja.id) {
+        <a mat-list-item [routerLink]="['/details', lokalizacja.id]">
+          {{ lokalizacja.city }}, {{ lokalizacja.country }}
+        </a>
+      }
+    </mat-nav-list>
+  </mat-card-content>
+</mat-card>
