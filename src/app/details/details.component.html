@@ -1,4 +1,5 @@
 <mat-card [appearance]="wariant === 1 ? 'outlined' : 'filled'">
+  @if (blad()) { <mat-card-content><p>{{ blad() }}</p></mat-card-content> }
   @if (lokalizacja(); as miejsce) {
     <mat-card-header>
       <mat-card-title>{{ miejsce.city }}, {{ miejsce.country }}</mat-card-title>

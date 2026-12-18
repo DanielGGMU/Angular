@@ -1,4 +1,5 @@
 import { DaneMeteo, DetailsService } from './details.service';
+import { Observable, of } from 'rxjs';
 
 export class DetailsStub implements DetailsService {
   private readonly dane: DaneMeteo[] = [
@@ -7,7 +8,7 @@ export class DetailsStub implements DetailsService {
     { date: '2027-07-01', celsius: 22, locationId: 2 },
   ];
 
-  pobierzDane(id: number): DaneMeteo[] {
-    return this.dane.filter((pomiar) => pomiar.locationId === id);
+  pobierzDane(id: number): Observable<DaneMeteo[]> {
+    return of(this.dane.filter((pomiar) => pomiar.locationId === id));
   }
 }

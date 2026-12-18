@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Lokalizacja, LocationsService } from '../locations/locations.service';
+import { Lokalizacja, LocationsService, opisBledu } from '../locations/locations.service';
 import { DaneMeteo, DetailsService } from './details.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -20,14 +20,21 @@ export class DetailsComponent implements OnInit {
   protected readonly id = signal<string | null>(null);
   protected readonly lokalizacja = signal<Lokalizacja | undefined>(undefined);
   protected readonly dane = signal<DaneMeteo[]>([]);
+  protected readonly blad = signal<string | null>(null);
   protected readonly wariant: number = 1;
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       this.id.set(params.get('id'));
       const id = Number(this.id());
-      this.lokalizacja.set(this.locationsService.pobierzLokalizacje().find((l) => l.id === id));
-      this.dane.set(this.detailsService.pobierzDane(id));
+      this.locationsService.pobierzLokalizacje().subscribe({
+        next: (lista) => this.lokalizacja.set(lista.find((l) => l.id === id)),
+        error: (e) => this.blad.set(opisBledu(e)),
+      });
+      this.detailsService.pobierzDane(id).subscribe({
+        next: (dane) => this.dane.set(dane),
+        error: (e) => this.blad.set(opisBledu(e)),
+      });
     });
   }
 }

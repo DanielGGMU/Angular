@@ -3,6 +3,7 @@
     <mat-card-title>Lista lokalizacji</mat-card-title>
   </mat-card-header>
   <mat-card-content>
+    @if (blad()) { <p>{{ blad() }}</p> }
     <mat-nav-list>
       @for (lokalizacja of lokalizacje(); track lokalizacja.id) {
         <a mat-list-item [routerLink]="['/details', lokalizacja.id]">
