@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
-import { List } from './list/list';
-import { Random } from './random/random';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [Random, List],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly wiadomosc: string = 'Lorem ipsum dolor sit amet.';
-}
+export class App {}
